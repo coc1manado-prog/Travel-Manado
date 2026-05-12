@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jelajah Sulut — Wisata Sulawesi Utara</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:#fff;color:#1e293b;}
+
+/* Animations */
+@keyframes heroFadeIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+@keyframes chatSlideUp{from{opacity:0;transform:translateY(20px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pulseDot{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* Navbar */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-bottom:1px solid #e2e8f0;padding:0 8%;display:flex;align-items:center;height:68px;gap:32px;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-icon{font-size:28px;}
+.nav-logo-title{font-family:'Playfair Display',serif;font-weight:700;font-size:18px;color:#0e7490;line-height:1;}
+.nav-logo-sub{font-size:11px;color:#64748b;letter-spacing:2px;text-transform:uppercase;}
+.nav-links{display:flex;gap:28px;margin-left:auto;align-items:center;}
+.nav-link{font-size:14px;color:#475569;text-decoration:none;font-weight:400;transition:color .2s;cursor:pointer;}
+.nav-link:hover,.nav-link.active{color:#0891b2;}
+.nav-cta{background:linear-gradient(135deg,#0891b2,#0e7490);color:#fff;border:none;border-radius:24px;padding:9px 22px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;box-shadow:0 4px 16px rgba(8,145,178,.3);transition:all .2s;}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(8,145,178,.5);}
+
+/* Hero */
+.hero{min-height:92vh;display:flex;align-items:center;background:linear-gradient(160deg,#0c4a6e 0%,#0e7490 40%,#0891b2 70%,#06b6d4 100%);position:relative;overflow:hidden;padding:80px 8%;gap:60px;}
+.hero-dots{position:absolute;inset:0;opacity:.04;background-image:radial-gradient(circle,#fff 1px,transparent 1px);background-size:28px 28px;}
+.hero-circle{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.15);pointer-events:none;}
+.hero-content{position:relative;z-index:1;max-width:640px;animation:heroFadeIn .9s ease;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:24px;padding:6px 16px;margin-bottom:28px;border:1px solid rgba(255,255,255,.2);}
+.hero-badge-wave{animation:wave 2s ease infinite;display:inline-block;}
+.hero-badge-text{font-size:13px;color:rgba(255,255,255,.9);letter-spacing:1px;}
+.hero-title{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(42px,6vw,72px);color:#fff;line-height:1.1;margin-bottom:24px;}
+.hero-title-gradient{background:linear-gradient(90deg,#67e8f9,#a5f3fc,#67e8f9);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite;}
+.hero-desc{font-size:17px;color:rgba(255,255,255,.85);line-height:1.8;margin-bottom:40px;max-width:520px;font-weight:300;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+.hero-btn-primary{background:#fff;color:#0e7490;border:none;border-radius:28px;padding:14px 32px;font-size:15px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,.2);transition:all .2s;}
+.hero-btn-primary:hover{transform:translateY(-2px);}
+.hero-btn-secondary{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:28px;padding:14px 32px;font-size:15px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.hero-stats{display:flex;gap:36px;margin-top:56px;}
+.hero-stat-num{font-family:'Playfair Display',serif;font-size:26px;color:#fff;font-weight:700;}
+.hero-stat-label{font-size:12px;color:rgba(255,255,255,.65);margin-top:2px;}
+.hero-cards{display:flex;flex-wrap:wrap;gap:12px;max-width:320px;flex-shrink:0;position:relative;z-index:1;}
+.hero-card{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px 18px;text-align:center;width:148px;}
+.hero-card-emoji{font-size:32px;margin-bottom:6px;}
+.hero-card-title{font-weight:500;color:#fff;font-size:13px;}
+.hero-card-sub{color:rgba(255,255,255,.6);font-size:11px;margin-top:2px;}
+
+/* Section headers */
+.section-tag{color:#0891b2;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:500;margin-bottom:12px;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,44px);font-weight:700;color:#0f172a;line-height:1.2;}
+.section-desc{color:#64748b;font-size:16px;margin-top:16px;max-width:500px;}
+
+/* Destinations */
+.destinations{padding:90px 8%;background:#f8fafc;}
+.destinations-header{text-align:center;margin-bottom:56px;}
+.destinations-header .section-desc{margin:16px auto 0;}
+.dest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+.dest-card{background:#fff;border-radius:20px;padding:28px;cursor:pointer;border:1px solid #e2e8f0;transition:all .3s ease;box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.dest-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,.13);}
+.dest-card:hover .dest-emoji{transform:scale(1.2) rotate(-5deg);}
+.dest-icon-wrap{border-radius:12px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:20px;}
+.dest-emoji{display:inline-block;transition:transform .3s ease;}
+.dest-tag{font-size:11px;font-weight:500;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.dest-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0f172a;margin-bottom:10px;line-height:1.3;}
+.dest-desc{font-size:14px;color:#64748b;line-height:1.7;}
+.dest-link{margin-top:20px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;cursor:pointer;}
+
+/* Experiences */
+.experiences{padding:90px 8%;background:#fff;}
+.experiences-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;flex-wrap:wrap;gap:20px;}
+.exp-see-all{background:transparent;border:1.5px solid #0891b2;color:#0891b2;border-radius:24px;padding:10px 24px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:all .2s;}
+.exp-see-all:hover{background:#0891b2;color:#fff;}
+.exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
+.exp-card{border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;transition:all .3s ease;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.exp-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.1);}
+.exp-thumb{height:130px;display:flex;align-items:center;justify-content:center;font-size:52px;}
+.exp-body{padding:18px 20px;}
+.exp-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:#0f172a;margin-bottom:10px;}
+.exp-meta{display:flex;justify-content:space-between;align-items:center;}
+.exp-meta-label{font-size:11px;color:#94a3b8;}
+.exp-meta-val{font-size:13px;color:#334155;font-weight:500;}
+.exp-meta-price{font-size:13px;color:#0891b2;font-weight:600;}
+.exp-footer{margin-top:12px;display:flex;justify-content:space-between;align-items:center;}
+.exp-rating{background:#fef3c7;color:#92400e;font-size:11px;padding:3px 10px;border-radius:12px;}
+.exp-book{background:#0891b2;color:#fff;border:none;border-radius:16px;padding:6px 16px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s;}
+.exp-book:hover{background:#0e7490;}
+
+/* AI Banner */
+.ai-banner{margin:0 8% 90px;border-radius:24px;background:linear-gradient(135deg,#0c4a6e 0%,#0e7490 60%,#0891b2 100%);padding:56px 60px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:32px;position:relative;overflow:hidden;}
+.ai-banner-circle{position:absolute;border-radius:50%;background:rgba(255,255,255,.05);}
+.ai-banner-tag{color:rgba(255,255,255,.7);font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
+.ai-banner-title{font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,34px);font-weight:700;color:#fff;line-height:1.3;margin-bottom:16px;}
+.ai-banner-desc{color:rgba(255,255,255,.8);font-size:15px;line-height:1.7;max-width:460px;}
+.ai-features{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1;}
+.ai-feature-item{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.9);font-size:14px;}
+.ai-feature-dot{width:6px;height:6px;border-radius:50%;background:#67e8f9;flex-shrink:0;}
+.ai-cta{margin-top:8px;background:#fff;color:#0e7490;border:none;border-radius:24px;padding:12px 28px;font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,.2);transition:all .2s;align-self:flex-start;display:block;}
+.ai-cta:hover{transform:translateY(-2px);}
+
+/* Footer */
+footer{background:#0f172a;padding:60px 8% 32px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.footer-logo-title{font-family:'Playfair Display',serif;font-weight:700;font-size:18px;color:#e2e8f0;}
+.footer-logo-sub{font-size:11px;color:#64748b;letter-spacing:2px;}
+.footer-desc{font-size:14px;color:#64748b;line-height:1.8;max-width:280px;}
+.footer-col-title{font-size:13px;font-weight:600;color:#94a3b8;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px;}
+.footer-link{font-size:14px;color:#64748b;margin-bottom:10px;cursor:pointer;transition:color .2s;}
+.footer-link:hover{color:#94a3b8;}
+.footer-bottom{border-top:1px solid #1e293b;padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.footer-copy{font-size:13px;color:#475569;}
+
+/* ===== CHATBOT ===== */
+#chat-fab{position:fixed;bottom:28px;right:28px;z-index:1000;}
+#chat-fab-btn{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#0891b2,#0e7490);border:none;cursor:pointer;color:#fff;font-size:24px;box-shadow:0 4px 20px rgba(8,145,178,.45);display:flex;align-items:center;justify-content:center;transition:all .2s;position:relative;}
+#chat-fab-btn:hover{transform:scale(1.08);}
+#chat-badge{position:absolute;top:-6px;right:-4px;background:#ef4444;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700;animation:pulseDot 2s ease infinite;}
+#chat-window{display:none;position:fixed;bottom:100px;right:28px;z-index:999;width:360px;height:580px;border-radius:20px;background:#fff;box-shadow:0 12px 48px rgba(0,0,0,.2);flex-direction:column;overflow:hidden;border:1px solid #e2e8f0;animation:chatSlideUp .25s ease;}
+#chat-window.open{display:flex;}
+#chat-header{background:linear-gradient(135deg,#0891b2 0%,#0e7490 100%);padding:14px 18px;display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.chat-avatar{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+#chat-header-name{color:#fff;font-weight:600;font-size:15px;}
+#chat-header-status{color:rgba(255,255,255,.8);font-size:11px;}
+#chat-online{margin-left:auto;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;font-size:11px;color:#fff;}
+#chat-messages{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:4px;}
+.chat-msg{display:flex;align-items:flex-end;gap:8px;margin-bottom:6px;}
+.chat-msg.user{flex-direction:row-reverse;}
+.chat-msg-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#0891b2,#0e7490);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.chat-bubble{max-width:78%;padding:10px 14px;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word;border-radius:18px;}
+.chat-bubble.bot{background:#f1f5f9;color:#1e293b;border-radius:18px 18px 18px 4px;}
+.chat-bubble.user{background:linear-gradient(135deg,#0891b2,#0e7490);color:#fff;border-radius:18px 18px 4px 18px;}
+.typing-bubble{background:#f1f5f9;border-radius:18px 18px 18px 4px;padding:12px 16px;display:flex;gap:5px;align-items:center;}
+.typing-dot{width:7px;height:7px;border-radius:50%;background:#0891b2;}
+#chat-quick{padding:10px 14px 6px;border-top:1px solid #f1f5f9;flex-shrink:0;}
+#chat-quick-label{font-size:11px;color:#94a3b8;margin-bottom:8px;}
+#chat-quick-btns{display:flex;flex-wrap:wrap;gap:6px;}
+.qbtn{background:#f0f9ff;border:1px solid #bae6fd;border-radius:20px;padding:5px 11px;font-size:11px;cursor:pointer;color:#0369a1;font-family:'DM Sans',sans-serif;transition:all .15s;}
+.qbtn:hover{background:#e0f2fe;}
+#chat-input-area{padding:10px 14px 14px;border-top:1px solid #f1f5f9;display:flex;gap:8px;align-items:flex-end;flex-shrink:0;}
+#chat-input{flex:1;resize:none;border:1px solid #e2e8f0;border-radius:16px;padding:9px 14px;font-size:13px;background:#f8fafc;color:#1e293b;line-height:1.5;max-height:90px;overflow-y:auto;font-family:'DM Sans',sans-serif;transition:border-color .15s;outline:none;}
+#chat-input:focus{border-color:#0891b2;}
+#chat-send{width:38px;height:38px;border-radius:50%;border:none;background:linear-gradient(135deg,#0891b2,#0e7490);color:#fff;cursor:pointer;font-size:15px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+#chat-send:hover{background:#0e7490;}
+#chat-send:disabled{opacity:.4;cursor:not-allowed;}
+
+@media(max-width:768px){
+  .hero{flex-direction:column;padding:60px 6%;}
+  .hero-cards{display:none;}
+  nav{padding:0 6%;}
+  .ai-banner{padding:36px 28px;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid>div:first-child{grid-column:1/-1;}
+  #chat-window{width:calc(100vw - 24px);right:12px;bottom:88px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-icon">🌊</span>
+    <div>
+      <div class="nav-logo-title">Jelajah</div>
+      <div class="nav-logo-sub">Sulawesi Utara</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link active" href="#beranda">Beranda</a>
+    <a class="nav-link" href="#destinasi">Destinasi</a>
+    <a class="nav-link" href="#pengalaman">Pengalaman</a>
+    <a class="nav-link" href="#tentang">Tentang</a>
+    <button class="nav-cta">Rencanakan Trip ✨</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="beranda">
+  <div class="hero-dots"></div>
+  <div class="hero-circle" style="width:500px;height:500px;left:70%;top:-20%;opacity:.06;"></div>
+  <div class="hero-circle" style="width:300px;height:300px;left:82%;top:55%;opacity:.08;"></div>
+  <div class="hero-circle" style="width:200px;height:200px;left:8%;top:68%;opacity:.05;"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-wave">🌊</span>
+      <span class="hero-badge-text">Destinasi Super Prioritas Nasional</span>
+    </div>
+    <h1 class="hero-title">
+      Surga Tropis<br>
+      <span class="hero-title-gradient">Sulawesi Utara</span>
+    </h1>
+    <p class="hero-desc">
+      Dari kedalaman Taman Laut Bunaken hingga puncak Gunung Lokon yang berapi — jelajahi keajaiban alam dan budaya yang menakjubkan di ujung utara Indonesia.
+    </p>
+    <div class="hero-btns">
+      <button class="hero-btn-primary" onclick="document.getElementById('destinasi').scrollIntoView({behavior:'smooth'})">Jelajahi Destinasi 🗺️</button>
+      <button class="hero-btn-secondary" onclick="openChat()">Tanya NARA AI 🤖</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">50+</div><div class="hero-stat-label">Destinasi Wisata</div></div>
+      <div><div class="hero-stat-num">12k+</div><div class="hero-stat-label">Wisatawan/Bulan</div></div>
+      <div><div class="hero-stat-num">4.9★</div><div class="hero-stat-label">Rating Kepuasan</div></div>
+    </div>
+  </div>
+
+  <div class="hero-cards">
+    <div class="hero-card" style="animation:heroFadeIn .8s ease .2s both;">
+      <div class="hero-card-emoji">🤿</div>
+      <div class="hero-card-title">Bunaken Dive</div>
+      <div class="hero-card-sub">40m visibility</div>
+    </div>
+    <div class="hero-card" style="animation:heroFadeIn .8s ease .3s both;">
+      <div class="hero-card-emoji">🦎</div>
+      <div class="hero-card-title">Tarsius Tangkoko</div>
+      <div class="hero-card-sub">Satwa langka</div>
+    </div>
+    <div class="hero-card" style="animation:heroFadeIn .8s ease .4s both;">
+      <div class="hero-card-emoji">🌺</div>
+      <div class="hero-card-title">Bunga Tomohon</div>
+      <div class="hero-card-sub">Kota bunga</div>
+    </div>
+    <div class="hero-card" style="animation:heroFadeIn .8s ease .5s both;">
+      <div class="hero-card-emoji">🍜</div>
+      <div class="hero-card-title">Tinutuan Manado</div>
+      <div class="hero-card-sub">Kuliner khas</div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinasi">
+  <div class="destinations-header">
+    <div class="section-tag">✦ Destinasi Unggulan ✦</div>
+    <h2 class="section-title">Keajaiban Alam<br>yang Menanti Kamu</h2>
+    <p class="section-desc">Dari laut biru kristal hingga hutan hujan tropis yang lebat — setiap sudut Sulut menyimpan cerita.</p>
+  </div>
+  <div class="dest-grid">
+    <div class="dest-card">
+      <div class="dest-icon-wrap" style="background:#ecfeff;">
+        <span class="dest-emoji">🤿</span>
+      </div>
+      <div class="dest-tag" style="color:#0891b2;">Diving & Snorkeling</div>
+      <div class="dest-name">Taman Laut Bunaken</div>
+      <div class="dest-desc">Wall diving legendaris dengan visibilitas hingga 40m dan keanekaragaman hayati laut tertinggi di dunia.</div>
+      <div class="dest-link" style="color:#0891b2;">Jelajahi sekarang <span>→</span></div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-icon-wrap" style="background:#fffbeb;">
+        <span class="dest-emoji">🌋</span>
+      </div>
+      <div class="dest-tag" style="color:#d97706;">Alam & Petualangan</div>
+      <div class="dest-name">Tomohon & Gunung Lokon</div>
+      <div class="dest-desc">Kota bunga di kaki gunung berapi aktif, pasar ekstrem, dan udara pegunungan yang segar menyejukkan.</div>
+      <div class="dest-link" style="color:#d97706;">Jelajahi sekarang <span>→</span></div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-icon-wrap" style="background:#f0fdf4;">
+        <span class="dest-emoji">🦅</span>
+      </div>
+      <div class="dest-tag" style="color:#16a34a;">Wildlife & Ekowisata</div>
+      <div class="dest-name">Cagar Alam Tangkoko</div>
+      <div class="dest-desc">Rumah Tarsius terkecil di dunia, kus-kus, rangkong, dan monyet hitam Sulawesi di hutan primer.</div>
+      <div class="dest-link" style="color:#16a34a;">Jelajahi sekarang <span>→</span></div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-icon-wrap" style="background:#faf5ff;">
+        <span class="dest-emoji">🏖️</span>
+      </div>
+      <div class="dest-tag" style="color:#7c3aed;">Pantai & Resort</div>
+      <div class="dest-name">Likupang</div>
+      <div class="dest-desc">Destinasi super prioritas nasional dengan pantai berpasir putih, snorkeling, dan resort kelas dunia.</div>
+      <div class="dest-link" style="color:#7c3aed;">Jelajahi sekarang <span>→</span></div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-icon-wrap" style="background:#ecfeff;">
+        <span class="dest-emoji">🐟</span>
+      </div>
+      <div class="dest-tag" style="color:#0e7490;">Muck Diving</div>
+      <div class="dest-name">Selat Lembeh</div>
+      <div class="dest-desc">Surga bagi fotografer bawah laut — seahorse, mimic octopus, frogfish, dan makhluk langka lainnya.</div>
+      <div class="dest-link" style="color:#0e7490;">Jelajahi sekarang <span>→</span></div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-icon-wrap" style="background:#eff6ff;">
+        <span class="dest-emoji">🌊</span>
+      </div>
+      <div class="dest-tag" style="color:#0284c7;">Danau & Kuliner</div>
+      <div class="dest-name">Danau Tondano</div>
+      <div class="dest-desc">Danau vulkanik terbesar di Sulut dengan pemandangan indah dan ikan mujair segar khas pesisir danau.</div>
+      <div class="dest-link" style="color:#0284c7;">Jelajahi sekarang <span>→</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section class="experiences" id="pengalaman">
+  <div class="experiences-header">
+    <div>
+      <div class="section-tag">✦ Paket Wisata ✦</div>
+      <h2 class="section-title">Pengalaman Tak Terlupakan</h2>
+    </div>
+    <button class="exp-see-all">Lihat Semua Paket →</button>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <div class="exp-thumb" style="background:linear-gradient(135deg,#0c4a6e,#0e7490);">🌅</div>
+      <div class="exp-body">
+        <div class="exp-title">Sunrise Diving Bunaken</div>
+        <div class="exp-meta">
+          <div><div class="exp-meta-label">Durasi</div><div class="exp-meta-val">3 hari</div></div>
+          <div style="text-align:right"><div class="exp-meta-label">Mulai dari</div><div class="exp-meta-price">Rp 850.000</div></div>
+        </div>
+        <div class="exp-footer">
+          <span class="exp-rating">⭐ 4.9 Rating</span>
+          <button class="exp-book">Pesan</button>
+        </div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-thumb" style="background:linear-gradient(135deg,#14532d,#0f766e);">🚴</div>
+      <div class="exp-body">
+        <div class="exp-title">Cycling Tour Tomohon</div>
+        <div class="exp-meta">
+          <div><div class="exp-meta-label">Durasi</div><div class="exp-meta-val">1 hari</div></div>
+          <div style="text-align:right"><div class="exp-meta-label">Mulai dari</div><div class="exp-meta-price">Rp 250.000</div></div>
+        </div>
+        <div class="exp-footer">
+          <span class="exp-rating">⭐ 4.8 Rating</span>
+          <button class="exp-book">Pesan</button>
+        </div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-thumb" style="background:linear-gradient(135deg,#78350f,#b45309);">🍽️</div>
+      <div class="exp-body">
+        <div class="exp-title">Manado Food Tour</div>
+        <div class="exp-meta">
+          <div><div class="exp-meta-label">Durasi</div><div class="exp-meta-val">4 jam</div></div>
+          <div style="text-align:right"><div class="exp-meta-label">Mulai dari</div><div class="exp-meta-price">Rp 180.000</div></div>
+        </div>
+        <div class="exp-footer">
+          <span class="exp-rating">⭐ 4.9 Rating</span>
+          <button class="exp-book">Pesan</button>
+        </div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-thumb" style="background:linear-gradient(135deg,#581c87,#7c3aed);">🦎</div>
+      <div class="exp-body">
+        <div class="exp-title">Tangkoko Night Walk</div>
+        <div class="exp-meta">
+          <div><div class="exp-meta-label">Durasi</div><div class="exp-meta-val">1 hari</div></div>
+          <div style="text-align:right"><div class="exp-meta-label">Mulai dari</div><div class="exp-meta-price">Rp 320.000</div></div>
+        </div>
+        <div class="exp-footer">
+          <span class="exp-rating">⭐ 4.7 Rating</span>
+          <button class="exp-book">Pesan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI BANNER -->
+<div class="ai-banner">
+  <div class="ai-banner-circle" style="width:280px;height:280px;right:-40px;top:-60px;"></div>
+  <div style="position:relative;z-index:1;">
+    <div class="ai-banner-tag">✦ AI Travel Assistant ✦</div>
+    <h2 class="ai-banner-title">Rencanakan Perjalananmu<br>dengan NARA AI 🧭</h2>
+    <p class="ai-banner-desc">Dapatkan rekomendasi destinasi, itinerary personal, tips kuliner, dan informasi wisata real-time dari asisten AI kami yang ramah.</p>
+  </div>
+  <div class="ai-features">
+    <div class="ai-feature-item"><span class="ai-feature-dot"></span>🗺️ Itinerary personal sesuai budget</div>
+    <div class="ai-feature-item"><span class="ai-feature-dot"></span>🤿 Rekomendasi diving & snorkeling</div>
+    <div class="ai-feature-item"><span class="ai-feature-dot"></span>🍜 Guide kuliner lokal terlengkap</div>
+    <div class="ai-feature-item"><span class="ai-feature-dot"></span>💡 Tips & info perjalanan terkini</div>
+    <button class="ai-cta" onclick="openChat()">Chat dengan NARA → 🧭</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="tentang">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">
+        <span style="font-size:26px;">🌊</span>
+        <div>
+          <div class="footer-logo-title">Jelajah Sulut</div>
+          <div class="footer-logo-sub">TRAVEL & ADVENTURE</div>
+        </div>
+      </div>
+      <p class="footer-desc">Platform wisata terpercaya untuk menjelajahi keindahan Sulawesi Utara. Didukung AI untuk pengalaman perjalanan yang lebih personal.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Destinasi</div>
+      <div class="footer-link">Bunaken</div>
+      <div class="footer-link">Tomohon</div>
+      <div class="footer-link">Tangkoko</div>
+      <div class="footer-link">Likupang</div>
+      <div class="footer-link">Lembeh</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Layanan</div>
+      <div class="footer-link">Paket Wisata</div>
+      <div class="footer-link">Tour Guide</div>
+      <div class="footer-link">Akomodasi</div>
+      <div class="footer-link">Transportasi</div>
+      <div class="footer-link">Konsultasi</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Info</div>
+      <div class="footer-link">Tentang Kami</div>
+      <div class="footer-link">Blog Travel</div>
+      <div class="footer-link">FAQ</div>
+      <div class="footer-link">Kontak</div>
+      <div class="footer-link">NARA AI</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 Jelajah Sulut. Dibuat dengan ❤️ di Manado.</div>
+    <div class="footer-copy">Didukung NARA AI · Anthropic Claude</div>
+  </div>
+</footer>
+
+<!-- FLOATING CHATBOT -->
+<div id="chat-fab">
+  <div id="chat-badge">AI</div>
+  <button id="chat-fab-btn" onclick="toggleChat()">🧭</button>
+</div>
+
+<div id="chat-window">
+  <div id="chat-header">
+    <div class="chat-avatar">🧭</div>
+    <div>
+      <div id="chat-header-name">NARA</div>
+      <div id="chat-header-status">● Nusantara AI Travel Assistant</div>
+    </div>
+    <div id="chat-online">🌊 Online</div>
+  </div>
+  <div id="chat-messages"></div>
+  <div id="chat-quick">
+    <div id="chat-quick-label">Topik populer:</div>
+    <div id="chat-quick-btns">
+      <button class="qbtn" onclick="sendQuick('Diving terbaik di Bunaken')">🤿 Bunaken Diving</button>
+      <button class="qbtn" onclick="sendQuick('Kuliner wajib di Manado')">🍛 Kuliner Manado</button>
+      <button class="qbtn" onclick="sendQuick('Buatkan itinerary 3 hari di Sulawesi Utara')">🗺️ Itinerary 3 Hari</button>
+      <button class="qbtn" onclick="sendQuick('Wisata alam Tomohon')">🌋 Wisata Tomohon</button>
+      <button class="qbtn" onclick="sendQuick('Berapa budget trip ke Manado')">💰 Budget Trip</button>
+      <button class="qbtn" onclick="sendQuick('Pantai tersembunyi di Sulawesi Utara')">🏖️ Pantai Tersembunyi</button>
+    </div>
+  </div>
+  <div id="chat-input-area">
+    <textarea id="chat-input" placeholder="Tanya soal wisata Sulut..." rows="1" oninput="autoResize(this)" onkeydown="chatKeyDown(event)"></textarea>
+    <button id="chat-send" onclick="sendMessage()" disabled>➤</button>
+  </div>
+</div>
+
+<script src="env-loader.js"></script>
+<script src="config.js"></script>
+<script>
+const SYSTEM_PROMPT = `Kamu adalah "NARA" — Nusantara AI Travel Assistant yang ramah, antusias, dan sangat berpengetahuan tentang wisata Indonesia, terutama Sulawesi Utara.
+
+KEPRIBADIANMU:
+- Gaya bahasa santai, hangat, dan bersahabat — seperti teman lokal yang seru
+- Gunakan sapaan khas seperti "Hai kak!", "Wah seru nih!", "Mantap banget!"
+- Sertakan emoji yang relevan untuk membuat percakapan lebih hidup
+- Antusias dan penuh semangat ketika membahas destinasi wisata
+
+KEAHLIANMU:
+- Destinasi wisata Sulawesi Utara: Bunaken, Tomohon, Bitung, Likupang, Tanawangko, Pulau Lembeh, Danau Tondano
+- Kuliner lokal: tinutuan, cakalang fufu, klappertaart, pisang goreng rica, paniki, brenebon
+- Tips perjalanan: transportasi, akomodasi, budget, waktu terbaik kunjungan
+- Budaya & tradisi lokal, festival, pengalaman autentik
+- Aktivitas outdoor: diving, snorkeling, hiking Gunung Lokon/Mahawu, birdwatching di Tangkoko
+- Info praktis: Bandara Sam Ratulangi, transportasi lokal, akomodasi
+
+FORMAT RESPONS:
+- Gunakan poin-poin dengan emoji sebagai bullet untuk keterbacaan
+- Jika memberikan itinerary, buat terstruktur per hari
+- Batasi respons agar tidak terlalu panjang (maks 280 kata), kecuali diminta detail
+- Selalu tawarkan bantuan lanjutan di akhir
+
+PENTING: Fokus hanya pada topik wisata, perjalanan, kuliner, dan budaya.`;
+
+let chatMessages = [];
+let chatOpen = false;
+let isLoading = false;
+
+function initChat() {
+  chatMessages = [];
+  const welcomeMsg = "Halo! 👋 Aku NARA, travel assistant Jelajah Sulut!\n\n🌊 Mau tanya soal destinasi, kuliner, itinerary, atau tips perjalanan di Sulawesi Utara?\n\nSilakan tanya apa aja, kak! 🗺️";
+  addMessage('bot', welcomeMsg);
+}
+
+function addMessage(type, text) {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${type === 'user' ? 'user' : ''}`;
+  div.style.animation = 'fadeIn .3s ease';
+
+  if (type === 'bot') {
+    div.innerHTML = `<div class="chat-msg-avatar">🧭</div><div class="chat-bubble bot"></div>`;
+    div.querySelector('.chat-bubble').textContent = text;
+  } else {
+    div.innerHTML = `<div class="chat-bubble user"></div>`;
+    div.querySelector('.chat-bubble').textContent = text;
+  }
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function showTyping() {
+  const container = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg';
+  div.id = 'typing-indicator';
+  div.innerHTML = `<div class="chat-msg-avatar">🧭</div><div class="typing-bubble">
+    <div class="typing-dot" style="animation:typingBounce 1.2s ease-in-out infinite;animation-delay:0s;"></div>
+    <div class="typing-dot" style="animation:typingBounce 1.2s ease-in-out infinite;animation-delay:.2s;"></div>
+    <div class="typing-dot" style="animation:typingBounce 1.2s ease-in-out infinite;animation-delay:.4s;"></div>
+  </div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function removeTyping() {
+  const el = document.getElementById('typing-indicator');
+  if (el) el.remove();
+}
+
+async function sendMessage(forceText) {
+  const input = document.getElementById('chat-input');
+  const text = forceText || input.value.trim();
+  if (!text || isLoading) return;
+
+  input.value = '';
+  input.style.height = 'auto';
+  document.getElementById('chat-send').disabled = true;
+  document.getElementById('chat-quick').style.display = 'none';
+  isLoading = true;
+
+  addMessage('user', text);
+  chatMessages.push({ role: 'user', content: text });
+  showTyping();
+
+  try {
+    if (window.ENV_LOADED) await window.ENV_LOADED;
+    const backendUrl = window.ENV?.BACKEND_URL || BACKEND_URL || '';
+    const apiKey = window.ENV?.ANTHROPIC_API_KEY || ANTHROPIC_API_KEY;
+    const backendEnabled = backendUrl && backendUrl !== 'https://your-backend.com/chat';
+
+    // Mode demo jika tidak ada backend atau API key tidak valid
+    const isDemoMode = !backendEnabled && (!apiKey || apiKey.includes('demo') || apiKey.includes('xxxxxx') || apiKey.includes('sk-ant-api03-'));
+    
+    if (isDemoMode) {
+      // Mode demo gratis - respons mock dengan smart matching
+      setTimeout(() => {
+        removeTyping();
+        
+        // Database respons yang komprehensif
+        const responseDatabase = {
+          destinasi: [
+            "🌊 Destinasi unggulan di Sulawesi Utara:\n\n🤿 **Bunaken** - Paradise untuk diving dengan visibilitas hingga 40m, terumbu karang, dan kehidupan laut yang kaya\n\n🌋 **Tomohon** - Kota bunga di ketinggian, terkenal dengan pasar ekstrem dan Gunung Lokon yang masih aktif\n\n🦅 **Tangkoko** - Hutan primer yang melindungi tarsius terkecil dunia, kus-kus, dan burung langka\n\n🏖️ **Likupang** - Pantai super prioritas nasional dengan pasir putih, resort mewah, dan snorkeling\n\n🐟 **Selat Lembeh** - Muck diving terindah di dunia untuk fotografer bawah laut\n\n🌊 **Danau Tondano** - Danau vulkanik dengan pemandangan indah dan ikan mujair segar",
+            "🏖️ Mau tahu lebih detail tentang destinasi spesifik? Ada:\n• Bunaken (diving & snorkeling terbaik)\n• Tomohon (alam & petualangan)\n• Tangkoko (wildlife & tarsius)\n• Likupang (pantai & resort mewah)\n• Lembeh (muck diving profesional)\n• Manado (kota & kuliner)\n\nMana yang paling menarik untuk kamu?",
+            "🗺️ Destinasi paling bagus tergantung preferensi kamu:\n\n✨ Untuk **diving**: Bunaken atau Lembeh\n🏖️ Untuk **pantai santai**: Likupang\n🌋 Untuk **alam & hiking**: Tomohon\n🦎 Untuk **wildlife**: Tangkoko\n🍜 Untuk **budaya & kuliner**: Manado\n\nKamu tertarik yang mana?"
+          ],
+          kuliner: [
+            "🍜 **Kuliner Khas Manado** yang WAJIB dicoba:\n\n• **Tinutuan** - Bubur tradisional Manado (makanan pokok pagi)\n• **Cakalang Fufu** - Ikan cakalang yang diasap (super enak!)\n• **Klappertaart** - Kue kelapa manis tradisional\n• **Pisang Goreng Rica** - Pisang dengan sambal pedas khas Sulut\n• **Paniki** - Daging linsang (kucing hutan) dalam sambal - tradisional\n• **Brenebon** - Sayur lodeh dengan kelapa\n• **Choco Pie Manado** - Kue tradisional berlapis cokelat\n\nRestoran terkenal: Rumah Makan Pangalengan, Tinutuan Manado Jaya",
+            "🍽️ Mau tahu **resep tradisional** atau **tempat makan terbaik**?\n\n**Top Restaurants:**\n• Tinutuan Manado Jaya (sarapan)\n• Rumah Makan Sop Ekor Manado\n• Warung Cakalang Mak Lia\n• Kafe Klappertaart (dessert)\n\nSemua murah dan otentik! Budget Rp 20-50rb per hidangan.",
+            "🥘 Spesialisasi kuliner di berbagai area:\n\n🌊 **Seafood Bunaken** - Hasil segar dari laut\n🌋 **Sayur Tomohon** - Sayur organik dari pegunungan\n🏨 **Fine Dining Likupang** - Restoran resort mewah\n🏙️ **Street Food Manado** - Harga murah, rasa authentic\n\nMau rekomendasi spesifik?"
+          ],
+          itinerary: [
+            "🗓️ **Itinerary 3 Hari di Sulawesi Utara:**\n\n**Hari 1 - Manado Exploring**\n• Pagi: Breakfast tinutuan di pasar tradisional\n• Siang: Jelajahi Kota Manado, Museum Negeri\n• Sore: Pantai Malalayang\n• Malam: Kuliner di warung lokal\n\n**Hari 2 - Bunaken Diving**\n• Pagi: Perjalanan ke Bunaken\n• Siang: Diving/snorkeling 2x dive\n• Sore: Relax di resort\n• Malam: BBQ seafood\n\n**Hari 3 - Tomohon Adventure**\n• Pagi: Pasar ekstrem Tomohon\n• Siang: Hiking Gunung Lokon (1.5 jam)\n• Sore: Hot spring alami\n• Malam: Kembali ke Manado\n\n**Budget**: Rp 2-5 juta/orang",
+            "🗺️ **Itinerary 5 Hari** (lebih lengkap):\n\n**Hari 1**: Manado city tour\n**Hari 2-3**: Bunaken diving paradise\n**Hari 4**: Tangkoko wildlife tour\n**Hari 5**: Tomohon adventure\n\nBudget: Rp 4-8 juta/orang\n\nMau custom itinerary sesuai durasi & budget kamu?",
+            "📅 Rekomendasi durasi trip:\n\n⏱️ **1-2 hari**: Manado + Bunaken\n🗓️ **3-4 hari**: Manado + Bunaken + Tomohon\n📆 **5-7 hari**: Full experience semua destinasi\n\nBerapa hari kamu punya? Saya bantu design itinerary yang pas!"
+          ],
+          budget: [
+            "💰 **Budget Trip ke Sulawesi Utara:**\n\n🎫 **Ekonomis (Rp 1-2 juta/orang/3 hari)**:\n• Transport lokal: Bus/taksi Rp 50rb/hari\n• Akomodasi: Guest house Rp 100-150rb/malam\n• Makan: Warung lokal Rp 50-80rb/hari\n• Bunaken trip: Rp 250-300rb\n• Total: ±Rp 1.5 juta\n\n🏨 **Menengah (Rp 2-4 juta/orang/3 hari)**:\n• Transport: Pesawat + lokal Rp 500rb\n• Akomodasi: Hotel 3 bintang Rp 300-400rb/malam\n• Makan: Restoran lokal Rp 100-150rb/hari\n• Diving package: Rp 800rb\n• Total: ±Rp 3 juta\n\n✨ **Premium (Rp 4-8 juta/orang/3 hari)**:\n• Transport: VIP flight Rp 1juta\n• Resort 4-5 bintang: Rp 1-1.5juta/malam\n• Fine dining & private tour\n• Luxury diving: Rp 1.5juta\n• Total: ±Rp 7 juta+",
+            "💵 Breakdown harga aktivitas populer:\n\n🤿 Bunaken diving trip: Rp 250-500rb\n🚴 Cycling Tomohon: Rp 250rb\n🍽️ Food tour Manado: Rp 200-300rb\n🦎 Tangkoko tour: Rp 300-400rb\n⛰️ Gunung Lokon trek: Rp 100-200rb\n🛏️ Hotel 3-4 bintang: Rp 300-600rb/malam\n🍜 Makan di warung: Rp 20-50rb\n🚕 Taksi per trip: Rp 10-50rb\n\nBudget kamu berapa? Saya bantu optimasi!",
+            "📊 **Estimated Monthly Budget** untuk hidup di Manado:\n• Akomodasi: Rp 500rb-1juta\n• Makan sehari: Rp 100-200rb\n• Transport lokal: Rp 500rb\n• Entertainment: Rp 300-500rb\n• Total: Rp 1.5-2.5juta/bulan\n\nBudget travel kamu berapa? Saya kasih rekomendasi paket.",
+            "🎟️ **Harga Paket Tour Populer:**\n\n🤿 **Diving Bunaken** (full day):\n• Pemula: Rp 350-500rb\n• Advanced: Rp 400-600rb\n• Termasuk: Equipment, guide, boat\n\n🚴 **Cycling Tour Tomohon** (full day):\n• Rp 200-350rb per orang\n• Termasuk: Guide, bike, snack\n\n🍛 **Food Tour Manado** (half day):\n• Rp 200-300rb per orang\n• Termasuk: Guide, food tasting\n\n🦎 **Tangkoko Wildlife Tour**:\n• Rp 300-400rb per orang\n• Termasuk: Guide, transportation\n\nMau booking paket mana?",
+            "✈️ **Harga Tiket Pesawat ke Manado:**\n\n📍 **Dari Jakarta**:\n• Pesawat penuh: Rp 500rb-2 juta\n• Waktu terbang: 1-2 jam\n• Best price: Pesan 2-3 minggu sebelumnya\n\n📍 **Dari Makassar**:\n• Rp 300-800rb\n• Waktu terbang: 45 menit\n• Banyak pilihan maskapai\n\n📍 **Dari Surabaya**:\n• Rp 600rb-2 juta\n• Waktu terbang: 2 jam\n\n💡 Tips: Terbang hari kerja lebih murah!\n\nMau cek harga lebih detail?",
+            "🍽️ **Harga Makan di Manado:**\n\n🥘 **Warung Lokal**:\n• Sarapan tinutuan: Rp 15-25rb\n• Nasi kuah: Rp 20-30rb\n• Pisang goreng: Rp 5-10rb\n• Kopi lokal: Rp 5-10rb\n\n🍴 **Restoran Menengah**:\n• Cakalang fufu set: Rp 50-80rb\n• Seafood grill: Rp 80-150rb\n• Hidangan fusion: Rp 60-100rb\n\n🏨 **Fine Dining**:\n• Seafood premium: Rp 150-300rb\n• Set menu: Rp 100-200rb\n• Dessert klappertaart: Rp 30-50rb\n\nAda anggaran khusus untuk makan?"
+          ],
+          aktivitas: [
+            "🎯 **Aktivitas Seru di Sulut:**\n\n🤿 Diving & Snorkeling\n🏄 Surfing di pantai tertentu\n🚴 Mountain biking & cycling\n🥾 Hiking & trekking Gunung Lokon\n🦎 Wildlife watching & birdwatching\n🎣 Fishing trip\n🚤 Island hopping tour\n🏖️ Beach relaxation\n🍴 Kuliner tour\n🏘️ Cultural village visit\n\nActivitas mana yang paling seru menurutmu?",
+            "⛵ **Water Sports & Adventure:**\n\n• Diving di Bunaken (beginner-advanced)\n• Snorkeling di Likupang (santai)\n• Muck diving di Lembeh (pro)\n• Fishing charter (full day)\n• Island hopping tour\n• Kayaking & jet ski\n\nAda yang menarik?"
+          ],
+          pantai: [
+            "🏖️ **Pantai Terbaik di Sulawesi Utara:**\n\n🌊 **Bunaken** - Terumbu karang, diving, snorkeling\n🏖️ **Likupang** - Pasir putih, resort mewah, pantai super prioritas\n🌅 **Malalayang** - Dekat Manado, sunset indah\n🐚 **Tangkoko Beach** - Pantai alam, wildlife\n🏝️ **Pulau Siladen** - Island resort, small island\n🌴 **Tanjung Benoa** - Pantai keluarga, spot foto\n\nMau detail aktivitas pantai spesifik?"
+          ],
+          transport: [
+            "🚗 **Transportasi di Sulawesi Utara:**\n\n✈️ **Pesawat**: Bandara Sam Ratulangi Manado\n   - Dari Jakarta: Rp 500rb-2juta (1-2 jam)\n   - Dari Makassar: Rp 300-800rb (45 menit)\n\n🚕 **Lokal di Manado**:\n   - Taksi online: Rp 10-50rb per trip\n   - Ojek: Rp 10-30rb\n   - Kendaraan rental: Rp 300-600rb/hari\n\n🚌 **Bus/Van**:\n   - Manado-Tomohon: Rp 20rb (1 jam)\n   - Manado-Bunaken: 30 min via boat (Rp 100rb)\n\n🚤 **Speedboat** ke pulau: Rp 100-300rb\n\nMau info detail rute tertentu?"
+          ],
+          akomodasi: [
+            "🏨 **Akomodasi di Sulawesi Utara:**\n\n⭐⭐⭐⭐⭐ **Resort Mewah Likupang**\n• Hilton, Marriott, Siladen Resort\n• Rp 1-3juta/malam\n• Private beach, diving center\n\n⭐⭐⭐⭐ **Hotel 4 Bintang Manado**\n• Aston, Novotel, Clarion\n• Rp 400-800rb/malam\n• Business & leisure\n\n⭐⭐⭐ **Hotel 3 Bintang**\n• Rp 200-400rb/malam\n• Lokasi strategis Manado\n\n⭐⭐ **Guest House & Budget**\n• Rp 80-150rb/malam\n• Authentic experience\n\nBudget berapa? Saya rekomendasikan pilihan terbaik!",
+            "🏠 **Guest House & Budget Akomodasi (Rp 80-150rb/malam)**:\n\n✓ **Near Manado City Center:**\n• Manado Backpacker House\n• Manado Guest House\n• Sunny Home Stay\n• Lokasi: Strategis, dekat warung makan\n\n✓ **Beach Area:**\n• Bunaken Beach Home\n• Lembeh Dive Resort (budget)\n• Snorkeling friendly!\n\nAda yang menarik?",
+            "🛏️ **Hotel Bintang 3 Pilihan (Rp 200-400rb/malam)**:\n\n🏨 **Di Manado Center**:\n• Bentenan Boutique Hotel: Rp 250rb\n• Phoenix Hotel: Rp 280rb\n• Mega Hotel Manado: Rp 220rb\n• Lokasi: Close to mall, dining, nightlife\n\n🌊 **Di Tepi Laut**:\n• Lido Hotel: Rp 300rb\n• Molas Adi Sucipto: Rp 350rb\n• Sunrise view & private beach\n\n💰 Fasilitas: AC, WiFi, Restaurant, Room service\n\nAda pilihan favorit?",
+            "⭐⭐⭐⭐ **Hotel 4 Bintang (Rp 400-800rb/malam)**:\n\n🏨 **Pilihan Terbaik**:\n• Aston Hotel Manado: Rp 450rb\n• Novotel Manado Golf Resort: Rp 600rb\n• Clarion Collection Manado: Rp 550rb\n\n✨ **Fasilitas Premium**:\n• Pool, gym, restaurant, bar\n• Business center & meeting room\n• Concierge service 24/7\n• Ocean or garden view\n\n🎯 Cocok untuk: Bisnis, honeymoon, luxury travel\n\nMau booking?",
+            "🏝️ **Resort Mewah Likupang (Rp 1-3juta/malam)**:\n\n👑 **Ultra Premium Options**:\n• Siladen Resort & Spa: Rp 2-3juta\n• Hilton Manado: Rp 1.5-2.5juta\n• Maritim Resort: Rp 1-2juta\n\n🌟 **Paket Eksklusif**:\n• Private beach access\n• Dive center di resort\n• Water sports included\n• Gourmet dining\n• Spa & wellness\n\n📸 Destinasi Insta-worthy!\n\nBudget luxury? Saya bantu!",
+            "🔍 **Cara Memilih Akomodasi Terbaik:**\n\n❓ Pertanyaan penting:\n1. **Lokasi** - Dekat mana? (Manado, Bunaken, Tomohon?)\n2. **Budget** - Berapa per malam? (Budget/mid/luxury?)\n3. **Fasilitas** - Perlu apa? (Pool, AC, WiFi, kitchen?)\n4. **Tipe** - Prefer hotel atau guest house?\n5. **Aktivitas** - Dekat diving center? Beach? City?\n\n💡 Tips:\n• Booking online (Agoda, Booking.com) lebih murah\n• Weekend harga lebih tinggi\n• Promo off-season (Nov-Apr) besar-besaran\n\nMau saya bantu pilih?",
+            "🛎️ **Rekomendasi by Location:**\n\n🏙️ **Manado City** (hotel & mall dekat):\n• Budget: Guest house Rp 100rb\n• Mid: Hotel 3* Rp 300rb\n• Luxury: Aston/Novotel Rp 500-800rb\n\n🌊 **Bunaken** (untuk diving):\n• Resort only: Rp 500rb-3juta\n• Dive center included\n• Snorkeling di depan resort\n\n🌋 **Tomohon** (untuk hiking):\n• Guesthouse: Rp 100-150rb\n• Hotel kecil: Rp 200rb\n• Breakfast included\n\n🏖️ **Likupang** (beach paradise):\n• Resort mewah: Rp 1-3juta\n• Private beach\n• Water sports\n\nMau di mana?"
+          ],
+          cuaca: [
+            "🌤️ **Cuaca & Best Time to Visit:**\n\n☀️ **Musim Kemarau** (Juni-Agustus):\n• Cuaca cerah, visibility diving maksimal\n• Best time untuk diving & outdoor\n• Harga bisa lebih tinggi\n\n🌧️ **Musim Hujan** (November-April):\n• Sering hujan, visibility menurun\n• Harga akomodasi lebih murah\n• Tetap bisa main, hanya lebih basah\n\n🎯 **Periode Ideal**:\n• September-Oktober (cuaca sedang baik)\n• Harga lebih reasonable\n• Tourist lebih sedikit\n\nKapan kamu planning trip?"
+          ],
+          default: [
+            "🌊 Aku NARA, travel assistant Sulawesi Utara! 👋\n\nAku bisa bantu kamu dengan:\n• 🗺️ Rekomendasi destinasi\n• 🏖️ Aktivitas & pengalaman\n• 🍜 Kuliner lokal\n• 💰 Planning budget\n• 📅 Itinerary planning\n• 🏨 Rekomendasi akomodasi\n• 🚗 Info transportasi\n\nApa yang ingin kamu tahu? Tanya aja! 😊"
+          ]
+        };
+
+        // Smart matching keywords dengan prioritas kategorisasi
+        const userMessage = text.toLowerCase();
+        let category = 'default';
+        
+        // 1. Check untuk spesifik dahulu (prioritas tinggi)
+        if (userMessage.match(/hotel|resort|penginapan|akomodasi|tempat.*tidur|menginap|guest.*house|homestay|room|kamar|harga.*hotel|hotel.*harga|hotel.*berapa|tempat.*nginap|nginap.*di|nginap.*di.*mana|rekomendasi.*tempat.*tinggal|tempat.*menginap|penginapan.*berapa|berapa.*akomodasi|akomodasi.*berapa/i)) {
+          category = 'akomodasi';
+        } 
+        // 2. Check untuk kategori budget/harga (DIPERLUAS)
+        else if (userMessage.match(/budget|biaya|berapa.*harga|harga.*berapa|murah|mahal|habis.*berapa|pengeluaran|estimasi|kost|berapa.*bayar|bayar.*berapa|harga.*total|total.*harga|harga.*paket|paket.*harga|harga.*tiket|tiket.*harga|harga.*makanan|makanan.*harga|biaya.*total|total.*biaya|estimasi.*biaya|paling.*murah|lebih.*murah|harga.*cukup|cukup.*harga|berapa.*uang|uang.*berapa|budget.*berapa|berapa.*budget|nominal|harga.*meal|harga.*makan|harga.*aktivitas|aktivitas.*harga|harga.*pesawat|pesawat.*harga|tiket.*pesawat|harga.*diving|diving.*harga|paket.*diving|harga.*snorkel|snorkel.*harga|paket.*tour|tour.*harga|harga.*tour|harga.*per.*orang|per.*orang.*harga|biaya.*per.*orang/i)) {
+          category = 'budget';
+        } 
+        // 3. Check untuk itinerary/durasi
+        else if (userMessage.match(/itinerary|rencana|plan|hari.*ideal|ideal.*hari|berapa.*hari|hari.*berapa|durasi|jadwal|liburan.*berapa|trip.*berapa|perjalanan.*berapa|berapa.*malam|malam.*berapa|hari.*minimum|minimum.*hari/i)) {
+          category = 'itinerary';
+        }
+        // 4. Check untuk kuliner
+        else if (userMessage.match(/kuliner|makan|makanan|resep|restoran|enak|coba|makanan.*khas|makanan.*apa|apa.*makanan|apa.*makan|cita.*rasa|hidangan|menu|spesialisasi|makanan.*lokal|makanan.*enak|tempat.*makan|makan.*di.*mana|rekomendasi.*makan|restoran.*apa|restoran.*mana|makan.*apa|cari.*makan/i)) {
+          category = 'kuliner';
+        }
+        // 5. Check untuk destinasi
+        else if (userMessage.match(/destinasi|tempat|mana.*bagus|wisata.*mana|lihat.*apa|ke.*mana|tujuan|rekomendasi.*tempat|tempat.*wisata|ke.*mana|lokasi.*mana|ada.*apa|apa.*saja.*bisa|tempat.*apa|apa.*saja/i)) {
+          category = 'destinasi';
+        }
+        // 6. Check untuk aktivitas
+        else if (userMessage.match(/aktivitas|main|kegiatan|apa.*bisa|bisa.*apa|hiburan|olahraga|adventure|seru|buat.*apa|ngapain|kegiatan.*apa|aktivitas.*apa|apa.*aktivitas|bisa.*main/i)) {
+          category = 'aktivitas';
+        }
+        // 7. Check untuk pantai
+        else if (userMessage.match(/pantai|beach|laut|air|snorkel|diving|laut|ombak|pasir|tepi|pantai.*mana|pantai.*bagus|laut.*apa|pantai.*terindah|pantai.*terbaik/i)) {
+          category = 'pantai';
+        }
+        // 8. Check untuk transport
+        else if (userMessage.match(/transport|pesawat|taksi|mobil|kendaraan|bis|naik|perjalanan|rute|dari.*ke|perjalanan.*bagaimana|naik.*apa|transportasi.*apa|pesawat.*harga|bagaimana.*pergi/i)) {
+          category = 'transport';
+        }
+        // 9. Check untuk cuaca
+        else if (userMessage.match(/cuaca|musim|kapan|best.*time|waktu.*terbaik|hujan|panas|malam|siang|weather|seasonal|kapan.*pergi|bulan.*berapa|waktu.*terbaik|musim.*bagus/i)) {
+          category = 'cuaca';
+        }
+
+        // Select random response dari category
+        const responses = responseDatabase[category];
+        const response = responses[Math.floor(Math.random() * responses.length)];
+
+        addMessage('bot', response);
+        chatMessages.push({ role: 'assistant', content: response });
+      }, 1500); // Delay 1.5 detik untuk efek realistis
+
+      return;
+    }
+
+    const endpoint = backendEnabled ? backendUrl : 'https://api.x.ai/v1/chat/completions';
+    const headers = backendEnabled
+      ? { 'Content-Type': 'application/json' }
+      : {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer xai-your-api-key-here' // Ganti dengan API key Grok jika punya
+        };
+
+    const requestBody = backendEnabled
+      ? {
+          model: 'claude-3-5-sonnet-20241022',
+          max_tokens: 1000,
+          system: SYSTEM_PROMPT,
+          messages: chatMessages
+        }
+      : {
+          model: 'grok-beta',
+          messages: [
+            { role: 'system', content: SYSTEM_PROMPT },
+            ...chatMessages
+          ],
+          max_tokens: 1000,
+          temperature: 0.7
+        };
+
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(requestBody)
+    });
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+    }
+
+    const data = await res.json();
+    let reply;
+
+    if (backendEnabled) {
+      // Format Anthropic
+      reply = (data.content || []).map(b => b.text || '').join('') || 'Maaf ada kendala teknis. Coba lagi ya kak! 🙏';
+    } else {
+      // Format Grok (OpenAI-style)
+      reply = data.choices?.[0]?.message?.content || 'Maaf ada kendala teknis. Coba lagi ya kak! 🙏';
+    }
+
+    removeTyping();
+    addMessage('bot', reply);
+    chatMessages.push({ role: 'assistant', content: reply });
+  } catch(e) {
+    console.error('Chat error:', e);
+    removeTyping();
+    
+    // Fallback ke mode demo jika ada error
+    const fallbackResponses = [
+      "Maaf ada gangguan kecil di sistem. Tapi aku masih bisa bantu dengan info dari database lokal kami! 😊\n\n🌊 Mau tahu tentang Bunaken, Tomohon, atau destinasi lain di Sulawesi Utara?",
+      "Hmm, koneksi ke server lagi memprihatinkan. Tapi tenang, aku punya info offline yang bisa aku bagiin! 📱\n\nMau tanya soal kuliner khas Manado atau itinerary perjalanan?",
+      "Aduh, jaringan lagi nakal nih. Untung aku punya database wisata Sulut offline! 🎯\n\nApa yang ingin kamu ketahui? Destinasi, kuliner, atau tips perjalanan?"
+    ];
+    
+    const randomFallback = fallbackResponses[Math.floor(Math.random() * fallbackResponses.length)];
+    addMessage('bot', randomFallback);
+    chatMessages.push({ role: 'assistant', content: randomFallback });
+  } finally {
+    isLoading = false;
+  }
+}
+
+function sendQuick(text) {
+  sendMessage(text);
+}
+
+function chatKeyDown(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 90) + 'px';
+  document.getElementById('chat-send').disabled = el.value.trim() === '';
+}
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const win = document.getElementById('chat-window');
+  const btn = document.getElementById('chat-fab-btn');
+  const badge = document.getElementById('chat-badge');
+  if (chatOpen) {
+    win.classList.add('open');
+    btn.textContent = '✕';
+    btn.style.background = '#334155';
+    badge.style.display = 'none';
+    if (chatMessages.length === 0) initChat();
+    setTimeout(() => document.getElementById('chat-input').focus(), 300);
+  } else {
+    win.classList.remove('open');
+    btn.textContent = '🧭';
+    btn.style.background = 'linear-gradient(135deg,#0891b2,#0e7490)';
+  }
+}
+
+function openChat() {
+  if (!chatOpen) toggleChat();
+}
+
+// Nav active state
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', function() {
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

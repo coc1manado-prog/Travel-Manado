@@ -1,0 +1,22 @@
+# File-file yang tidak boleh di-commit ke repository
+
+# API Keys dan kredensial
+.env
+config.js
+
+# File sementara
+*.tmp
+*.log
+
+# Folder build
+node_modules/
+dist/
+build/
+
+# File OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

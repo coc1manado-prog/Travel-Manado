@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Chatbot</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .debug { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .error { background: #ffebee; border: 1px solid #f44336; }
+        .success { background: #e8f5e8; border: 1px solid #4caf50; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Debug Chatbot NARA</h1>
+
+    <div class="debug">
+        <h3>1. Cek API Key Configuration</h3>
+        <button onclick="checkApiKey()">Test API Key</button>
+        <div id="api-key-result"></div>
+    </div>
+
+    <div class="debug">
+        <h3>2. Cek File Loading</h3>
+        <button onclick="checkFileLoading()">Test File Loading</button>
+        <div id="file-loading-result"></div>
+    </div>
+
+    <div class="debug">
+        <h3>3. Cek Anthropic API Connection</h3>
+        <button onclick="testAnthropicAPI()">Test API Connection</button>
+        <div id="api-connection-result"></div>
+    </div>
+
+    <div class="debug">
+        <h3>4. Cek Chatbot UI</h3>
+        <button onclick="testChatbotUI()">Test Chatbot UI</button>
+        <div id="chatbot-ui-result"></div>
+    </div>
+
+    <script src="env-loader.js"></script>
+    <script src="config.js"></script>
+    <script>
+        function checkApiKey() {
+            const result = document.getElementById('api-key-result');
+            result.innerHTML = '<p>🔍 Checking API key...</p>';
+
+            try {
+                const envApiKey = window.ENV?.ANTHROPIC_API_KEY;
+                const configApiKey = typeof ANTHROPIC_API_KEY !== 'undefined' ? ANTHROPIC_API_KEY : null;
+                const finalApiKey = envApiKey || configApiKey;
+
+                if (!finalApiKey) {
+                    result.innerHTML = '<p class="error">❌ API key tidak ditemukan di .env atau config.js</p>';
+                    return;
+                }
+
+        if (finalApiKey.includes('xxxxxxxxxx') && finalApiKey !== 'demo-mode') {
+            result.innerHTML = '<p class="error">❌ API key masih placeholder. Ganti dengan API key sebenarnya atau gunakan mode demo</p>';
+            return;
+        }
+
+        if (finalApiKey === 'demo-mode') {
+            result.innerHTML = '<p class="success">✅ Mode demo gratis aktif! Chatbot akan menggunakan respons mock yang informatif</p>';
+                    result.innerHTML = '<p class="error">❌ Format API key tidak valid. Harus dimulai dengan sk-ant-api03-</p>';
+                    return;
+                }
+
+                result.innerHTML = '<p class="success">✅ API key terdeteksi dan format valid</p>';
+            } catch (error) {
+                result.innerHTML = '<p class="error">❌ Error checking API key: ' + error.message + '</p>';
+            }
+        }
+
+        function checkFileLoading() {
+            const result = document.getElementById('file-loading-result');
+            result.innerHTML = '<p>🔍 Checking file loading...</p>';
+
+            const checks = [
+                { name: 'env-loader.js', loaded: typeof window.ENV !== 'undefined' },
+                { name: 'config.js', loaded: typeof ANTHROPIC_API_KEY !== 'undefined' }
+            ];
+
+            let html = '';
+            checks.forEach(check => {
+                html += `<p>${check.loaded ? '✅' : '❌'} ${check.name}: ${check.loaded ? 'Loaded' : 'Not loaded'}</p>`;
+            });
+
+            result.innerHTML = html;
+        }
+
+        async function testAnthropicAPI() {
+            const result = document.getElementById('api-connection-result');
+            result.innerHTML = '<p>🔍 Testing Anthropic API connection...</p>';
+
+            try {
+                const apiKey = window.ENV?.ANTHROPIC_API_KEY || ANTHROPIC_API_KEY;
+
+                if (!apiKey || apiKey.includes('xxxxxxxxxx')) {
+                    result.innerHTML = '<p class="error">❌ API key belum dikonfigurasi</p>';
+                    return;
+                }
+
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-api-key': apiKey,
+                        'anthropic-version': '2023-06-01'
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-3-5-sonnet-20241022',
+                        max_tokens: 10,
+                        system: 'You are a test assistant. Respond with "OK" only.',
+                        messages: [{ role: 'user', content: 'Test' }]
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    result.innerHTML = '<p class="success">✅ API connection successful! Response: ' + JSON.stringify(data) + '</p>';
+                } else {
+                    const errorText = await response.text();
+                    result.innerHTML = '<p class="error">❌ API error: ' + response.status + ' - ' + errorText + '</p>';
+                }
+            } catch (error) {
+                result.innerHTML = '<p class="error">❌ Network error: ' + error.message + '</p>';
+            }
+        }
+
+        function testChatbotUI() {
+            const result = document.getElementById('chatbot-ui-result');
+            result.innerHTML = '<p>🔍 Testing chatbot UI...</p>';
+
+            // Check if chatbot elements exist
+            const fab = document.getElementById('chat-fab');
+            const window = document.getElementById('chat-window');
+
+            if (!fab) {
+                result.innerHTML = '<p class="error">❌ Chat FAB button tidak ditemukan</p>';
+                return;
+            }
+
+            if (!window) {
+                result.innerHTML = '<p class="error">❌ Chat window tidak ditemukan</p>';
+                return;
+            }
+
+            // Test toggle function
+            if (typeof toggleChat === 'function') {
+                result.innerHTML = '<p class="success">✅ Chatbot UI elements ditemukan dan functions tersedia</p>';
+            } else {
+                result.innerHTML = '<p class="error">❌ toggleChat function tidak ditemukan</p>';
+            }
+        }
+
+        // Auto-run basic checks
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                checkApiKey();
+                checkFileLoading();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
